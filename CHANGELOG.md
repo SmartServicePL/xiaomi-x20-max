@@ -7,7 +7,7 @@
   "Błąd robota", "Robot nie odpowiada", "Mało detergentu", "Zużycie
   elementu") and a message whose last line says what to do. Remaining hours
   are shown only when the sensor reports them.
-- The robot name moved from the title into the message ("Robot Franek
+- The robot name moved from the title into the message ("Robot <name>
   reported an error."); notification actions can also use the new
   `x20_robot_name` variable. Blueprint input names are unchanged.
 - Station alerts: with Home Assistant in Polish the labels of the station

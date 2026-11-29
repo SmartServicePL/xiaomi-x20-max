@@ -181,7 +181,7 @@ async def test_fault_code_description(
 
 
 async def test_past_fault_has_no_description(hass, cloud, loaded) -> None:
-    """2.3 trzyma ostatni kod po ustąpieniu usterki (Franek 16.10: 320004)."""
+    """2.3 trzyma ostatni kod po ustąpieniu usterki (np. 320004)."""
     await refresh(
         hass,
         cloud,

@@ -72,10 +72,10 @@ async def test_reauth_succeeds_and_reloads_other_robots(
 ) -> None:
     other = MockConfigEntry(
         domain=DOMAIN,
-        title="Franek X20 Max",
+        title="Robot X20 Max",
         unique_id="987654321",
         version=2,
-        data={"did": "987654321", "name": "Franek", "model": MODEL},
+        data={"did": "987654321", "name": "Robot", "model": MODEL},
     )
     other.add_to_hass(hass)
     cloud.values["987654321"] = {}  # brak odpowiedzi: wpis czeka na ponowienie

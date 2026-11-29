@@ -190,7 +190,7 @@ async def test_robot_name_is_available_to_actions(hass, tmp_path) -> None:
                 "use_blueprint": {
                     "path": f"SmartServicePL/{BLUEPRINT.name}",
                     "input": {
-                        "robot_name": "Franek",
+                        "robot_name": "Robot",
                         "vacuum": VACUUM,
                         "station_alert": STATION,
                         "detergent": "sensor.x20_detergent",
@@ -213,4 +213,4 @@ async def test_robot_name_is_available_to_actions(hass, tmp_path) -> None:
     await hass.async_block_till_done()
     hass.states.async_set(VACUUM, "error")
     await hass.async_block_till_done()
-    assert calls[0].data["title"] == "Franek"
+    assert calls[0].data["title"] == "Robot"
