@@ -1,90 +1,70 @@
-# X20 Max (Smart Service) for Home Assistant
+<div align="center">
 
-<p align="center">
-  <img src="custom_components/xiaomi_x20_max/brand/icon@2x.png"
-       alt="X20 Max integration logo" width="180">
-</p>
+<img src="custom_components/xiaomi_x20_max/brand/icon@2x.png" alt="X20 Max (Smart Service)" width="160">
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
-[![Validate](https://github.com/SmartServicePL/xiaomi-x20-max/actions/workflows/validate.yml/badge.svg)](https://github.com/SmartServicePL/xiaomi-x20-max/actions/workflows/validate.yml)
+# X20 Max (Smart Service)
 
-Unofficial, model-specific Home Assistant integration for the robot vacuum
-model `xiaomi.vacuum.d109gl`.
+### Nieoficjalna integracja Home Assistant dla robota sprzątającego X20 Max (`xiaomi.vacuum.d109gl`) ze stacją Omni.
 
-Not affiliated with, endorsed by or sponsored by Xiaomi. The integration uses
-the OAuth client of the official Xiaomi Home integration and is distributed
-under the Xiaomi Home license for personal, non-commercial use with Home
-Assistant only (see [LICENSE_XIAOMI.md](LICENSE_XIAOMI.md)). Product names are
-used only to identify the supported device.
+<br>
 
-[Polska instrukcja](README_PL.md)
+[![Otwórz w HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=SmartServicePL&repository=xiaomi-x20-max&category=integration)
 
-Integration prepared by **Smart Service**.
+[![Wersja](https://img.shields.io/github/v/release/SmartServicePL/xiaomi-x20-max?style=flat-square&label=wersja)](https://github.com/SmartServicePL/xiaomi-x20-max/releases)
+[![HACS](https://img.shields.io/badge/HACS-Custom-41bdf5?style=flat-square)](https://hacs.xyz/)
+![Home Assistant](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSmartServicePL%2Fxiaomi-x20-max%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&color=41bdf5&style=flat-square&logo=homeassistant&logoColor=white)
 
-## Features
+**Polski** · [English](README.en.md)
 
-- Native vacuum entity: start, pause, stop, locate and return to base.
-- Exact room IDs and names from the active map.
-- Current location sensor with conservative room detection when the robot exposes
-  position data.
-- Clean one or multiple rooms by ID or exact name.
-- Vacuum/mop mode, suction, water level, 1–3 passes and route selection.
-- Omni station actions: empty bin, wash mops and dry mops.
-- Battery, cleaning history, faults and consumable-life sensors.
-- Controls for carpet handling, obstacle avoidance, DND and detergent.
-- Buttons for mapping and resetting consumable counters.
-- Advanced raw MIoT property and action services.
-- English and Polish translations.
+</div>
 
-## Requirements
+---
 
-- Home Assistant 2026.7.0 or newer.
-- Xiaomi Robot Vacuum X20 Max with model ID `xiaomi.vacuum.d109gl`.
-- The robot configured in the Xiaomi Home mobile app.
-- The official **Xiaomi Home** integration configured in Home Assistant with
-  the same Xiaomi account and region. It supplies the initial OAuth grant.
-- Internet access from Home Assistant to `*.ha.api.io.mi.com`.
+> [!NOTE]
+> Integracja nie jest powiązana z Xiaomi ani przez nią wspierana. Korzysta z klienta OAuth oficjalnej integracji Xiaomi Home i jest udostępniana wyłącznie do prywatnego, niekomercyjnego użytku z Home Assistant (zob. [LICENSE_XIAOMI.md](LICENSE_XIAOMI.md)). Nazwy produktów służą tylko do wskazania obsługiwanego urządzenia.
 
-## Installation with HACS
+## Co robi
 
-1. In HACS, open **Integrations**.
-2. Open the menu and choose **Custom repositories**.
-3. Add `https://github.com/SmartServicePL/xiaomi-x20-max` as an
-   **Integration** repository.
-4. Install **Xiaomi Robot Vacuum X20 Max**.
-5. Restart Home Assistant.
-6. Go to **Settings → Devices & services → Add integration**.
-7. Search for **Xiaomi Robot Vacuum X20 Max** and select the robot.
+- **Sterowanie odkurzaczem:** start, pauza, stop, lokalizacja, powrót do stacji; tryb pracy, moc ssania, ilość wody, 1–3 przejazdy i wybór trasy.
+- **Sprzątanie pomieszczeń** po ID albo nazwie z aktualnej mapy (`xiaomi_x20_max.clean_rooms`) oraz obszarów Home Assistant (`vacuum.clean_area`). Akcja czeka na potwierdzenie startu i zgłasza błąd, gdy robot nie ruszy.
+- **Stacja Omni:** opróżnianie, mycie i suszenie mopów oraz pozostałe akcje stacji.
+- **Stan robota:** bateria, historia, błędy, trwałość materiałów eksploatacyjnych, sensor aktualnego pomieszczenia (gdy robot udostępnia pozycję).
+- **Ustawienia:** dywany, omijanie przeszkód, detergent, tryb DND; przyciski mapowania i zerowania liczników.
+- **Blueprint powiadomień serwisowych** (stacja, błędy, brak odpowiedzi robota, detergent, mopy, filtr, szczotki, worek), po polsku lub angielsku.
 
-If setup reports that OAuth credentials are unavailable, configure or reload
-the official Xiaomi Home integration first and retry.
+## Wymagania
 
-### Re-authentication
+- Home Assistant w wersji podanej na znaczku wyżej lub nowszej;
+- robot X20 Max (`xiaomi.vacuum.d109gl`) dodany do aplikacji Xiaomi Home;
+- oficjalna integracja **Xiaomi Home** skonfigurowana w Home Assistant dla tego samego konta i regionu (dostarcza pierwszy grant OAuth);
+- dostęp Home Assistant do `*.ha.api.io.mi.com` (integracja działa przez chmurę Xiaomi).
 
-This integration has no Xiaomi login of its own; it uses the sign-in of the
-official Xiaomi Home integration. If Xiaomi rejects the OAuth grant, the
-integration first imports a newer grant from Xiaomi Home automatically. If
-that is not possible, Home Assistant shows **Re-authenticate** for the
-X20 Max: sign in again in Xiaomi Home (same account and region), then open
-the X20 Max re-authentication and select **Submit**.
+## Instalacja
 
-## Manual installation
+### HACS
 
-Copy `custom_components/xiaomi_x20_max` into the `custom_components`
-directory in your Home Assistant configuration, restart Home Assistant and
-add the integration from the UI.
+1. Kliknij **Otwórz w HACS** (przycisk wyżej) albo w HACS dodaj `https://github.com/SmartServicePL/xiaomi-x20-max` jako niestandardowe repozytorium typu **Integracja**.
+2. Zainstaluj **X20 Max (Smart Service)** i uruchom ponownie Home Assistant.
 
-## Clean rooms
+### Ręcznie
 
-Room IDs and names are available in the **Rooms** sensor and in the vacuum
-entity attributes.
+Skopiuj katalog `custom_components/xiaomi_x20_max` do katalogu `custom_components` w konfiguracji Home Assistant i uruchom Home Assistant ponownie.
+
+## Konfiguracja
+
+1. **Ustawienia → Urządzenia i usługi → Dodaj integrację** → **X20 Max (Smart Service)** → wybierz robota.
+2. Jeśli pojawi się błąd OAuth, najpierw skonfiguruj lub przeładuj oficjalną integrację Xiaomi Home i spróbuj ponownie.
+3. Gdy Xiaomi odrzuci poświadczenia, integracja najpierw sama pobiera nowsze z Xiaomi Home. Jeśli to niemożliwe, Home Assistant pokaże **Ponowne uwierzytelnienie**: zaloguj się ponownie w Xiaomi Home (to samo konto i region), a potem zatwierdź ponowne uwierzytelnienie X20 Max.
+
+<details>
+<summary>Przykład: sprzątanie pomieszczeń</summary>
 
 ```yaml
 action: xiaomi_x20_max.clean_rooms
 data:
-  entity_id: vacuum.my_x20_max_control
+  entity_id: vacuum.moj_x20_max_sterowanie
   rooms:
-    - Kitchen
+    - Kuchnia
     - 10
   mode: vacuum_and_mop
   suction: turbo
@@ -93,116 +73,51 @@ data:
   route: careful
 ```
 
-`rooms` accepts IDs, exact room names, or a mixture of both. IDs are checked
-against the robot's active map; if the map has not been loaded, the action
-fails instead of sending unchecked IDs.
+- ID i nazwy pomieszczeń są w sensorze **Pomieszczenia** i w atrybutach odkurzacza. ID są sprawdzane z aktywną mapą; bez wczytanej mapy akcja kończy się błędem.
+- Akcja do 5 minut sprawdza, czy sprzątanie ruszyło (przy mopowaniu robot najpierw myje mopy w stacji). Błąd podaje status MIoT i kody usterek.
+- Robot zawsze zaczyna od pomieszczenia ze stacją, więc podawaj je na początku.
+- `mode`, `suction`, `water_level`, `passes` i `route` zmieniają globalne ustawienia robota i zostają po sprzątaniu. Podawaj je jawnie w każdej automatyzacji.
+- Obszary Home Assistant przypisujesz do pomieszczeń robota w ustawieniach encji odkurzacza. Po zmianie mapy Home Assistant pokaże zgłoszenie naprawy.
 
-The action waits until the start is confirmed. The robot answers with a
-generic MIoT result that does not tell whether it started, so in that case
-the integration reads the robot status and the active task for up to
-5 minutes, because with mopping the robot first washes its mops in the
-station for about 3 minutes. If the robot does not start (for example no
-clean water or a station fault), the action fails as soon as the robot
-pauses with a fault code. The error lists the MIoT status and fault codes, so
-automations can react to it.
+Akcje stacji (`xiaomi_x20_max.station_action`): `empty`, `wash_mops`, `dry_mops`, `leave_station`, `stop_washing`, `stop_drying`, `return_to_wash`.
 
-The robot always begins in the room where its station stands: it leaves the
-station and plans the route from there, so the station room is cleaned first
-even when another room is first in `rooms`. Put the station room first to keep
-the order predictable.
+</details>
 
-During a mopping task the robot drives back to wash its mops (state
-`returning`) and washes them in the station (state `cleaning`). The task is
-over when the state becomes `docked`. The raw MIoT status is available in the
-`miot_status` attribute.
+**Blueprint powiadomień:** [Importuj blueprint](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FSmartServicePL%2Fxiaomi-x20-max%2Fblob%2Fmain%2Fblueprints%2Fautomation%2FSmartServicePL%2Fx20_max_maintenance.yaml). Utwórz jedną automatyzację na robota i wybierz własną akcję powiadomienia. Powiadomienia przychodzą tylko przy rzeczywistych zmianach.
 
-`mode`, `suction`, `water_level`, `passes` and `route` change the robot's
-global settings and stay in effect after the run. `vacuum.start`,
-`vacuum.clean_area` and schedules in the Xiaomi Home app use those current
-settings, so pass them explicitly in every automation that depends on them.
+### Prywatność
 
-## Clean areas (Home Assistant 2026.3+)
+Integracja jednorazowo importuje grant OAuth oficjalnej integracji Xiaomi Home i dalej odświeża go sama. Nie zapisuje hasła konta ani lokalnych tokenów urządzeń. Poświadczenia zostają w Home Assistant i trafiają tylko do chmury Xiaomi. Diagnostyka ukrywa identyfikator urządzenia w chmurze i nazwy pomieszczeń.
 
-The vacuum entity supports `vacuum.clean_area`. Assign Home Assistant areas
-to robot rooms in the settings dialog of the X20 Max vacuum entity.
-`clean_area` uses the same room check and start confirmation as
-`clean_rooms` and the robot's current mode and suction settings.
+### Ograniczenia
 
-When the robot's rooms change (new map, room partition, map switching),
-Home Assistant shows a repair issue; open it and assign the areas again.
+- Komunikacja przez chmurę Xiaomi; jedno konto i region Xiaomi na instalację Home Assistant.
+- Robot jest niedostępny, gdy chmura Xiaomi nie odpowiada przez 3 minuty albo zgłasza robota jako offline (sprawdzane co 5 minut).
+- Aktualne pomieszczenie tylko wtedy, gdy chmura zwraca pozycję robota; w przeciwnym razie `Nieznane`.
+- Brak rysowania mapy; brak procentowego poziomu czystej i brudnej wody.
+- Przyciski **Usuń mapę**, **Automatycznie podziel pomieszczenia** i **Rozpocznij szybkie mapowanie** są domyślnie wyłączone, bo zmieniają ID pomieszczeń używane w automatyzacjach.
+- Kody usterek nie mają oficjalnej listy; opis dostają tylko kody o znanym znaczeniu. `fault_code` zostaje po ustąpieniu usterki (tylko do diagnostyki).
+- Część właściwości MIoT jest nieudokumentowana i może się zmienić z oprogramowaniem robota.
 
-## Station actions
+> [!CAUTION]
+> Usługi `set_property` i `execute_action` są dla zaawansowanych użytkowników. Błędne wartości mogą zmienić mapy lub ustawienia urządzenia.
 
-```yaml
-action: xiaomi_x20_max.station_action
-data:
-  entity_id: vacuum.my_x20_max_control
-  action: wash_mops
-```
+## Wsparcie
 
-Available actions: `empty`, `wash_mops`, `dry_mops`, `leave_station`,
-`stop_washing`, `stop_drying` and `return_to_wash`.
+- Błędy i propozycje: [zgłoszenia na GitHubie](https://github.com/SmartServicePL/xiaomi-x20-max/issues). Dołącz diagnostykę Home Assistant; nigdy nie dołączaj plików `.storage` ani tokenów.
+- Sprawy bezpieczeństwa: zob. [SECURITY.md](SECURITY.md).
+- Kontakt: [kontakt.smart.service@gmail.com](mailto:kontakt.smart.service@gmail.com)
 
-## Maintenance notification blueprint
+## Licencja i zastrzeżenia
 
-The optional blueprint creates reusable alerts for station faults, detergent,
-mops, filter, brushes and dust bag. Import it once for each robot and select
-your own mobile notification action. Notifications are sent only for real
-changes, not when a value reappears after a cloud outage, restart or reload.
-Notification texts can be English or Polish (option in the blueprint).
-Consumable alerts fire when a value crosses its threshold, so a value that is
-already below it when the automation is created does not send an alert.
+Kod integracji na licencji MIT, zob. [LICENSE](LICENSE). Projekt nie jest powiązany z Xiaomi. Interfejs chmury Xiaomi jest używany wyłącznie w prywatnych, niekomercyjnych instalacjach Home Assistant na warunkach [LICENSE_XIAOMI.md](LICENSE_XIAOMI.md).
 
-Each notification has a short title (for example "Cleaning: Station problem")
-and a message with the robot name, whose last line says what to do. Your
-notification action can also use `x20_robot_name` (for example in a tag or
-group) next to `x20_title` and `x20_message`.
+---
 
-[Import maintenance blueprint](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FSmartServicePL%2Fxiaomi-x20-max%2Fblob%2Fmain%2Fblueprints%2Fautomation%2FSmartServicePL%2Fx20_max_maintenance.yaml)
+<div align="center">
 
-## Authentication and privacy
+**[smartservice.net.pl](https://smartservice.net.pl)** · [kontakt.smart.service@gmail.com](mailto:kontakt.smart.service@gmail.com)
 
-On first setup the integration imports an existing Xiaomi OAuth grant from
-the official Xiaomi Home integration into its own Home Assistant storage.
-After that it refreshes the OAuth token independently. Xiaomi account
-passwords and local device tokens are not stored by this integration.
+<sub>Kod na licencji MIT; interfejs Xiaomi na licencji Xiaomi Home, tylko do użytku prywatnego i niekomercyjnego. © Smart Service Tczew.</sub>
 
-Credentials remain inside Home Assistant and are only sent to Xiaomi Cloud.
-Diagnostics redact the cloud device ID and room names.
-
-## Limitations
-
-- Cloud polling; this is not a local integration.
-- One Xiaomi OAuth account/region per Home Assistant installation.
-- Exact current-room reporting depends on the robot exposing position data. If
-  Xiaomi Cloud returns only a cleaning queue, the location sensor reports
-  `Unknown` and exposes the queued rooms in attributes.
-- The robot is shown as unavailable when Xiaomi Cloud does not answer for
-  3 minutes or Xiaomi reports the robot offline (checked every 5 minutes).
-- The **Clear map**, **Partition rooms automatically** and **Start quick
-  mapping** buttons are disabled by default: they change room IDs used by automations.
-  Enable them in the entity settings when needed.
-- No map rendering.
-- The device does not expose continuous clean/dirty-water percentages.
-- Fault codes have no official list. Only codes with a known meaning get a
-  text (`fault_code_description` and the Faults sensor); any other code is
-  shown as a number.
-- `fault_code` is the last fault code the robot reported (MIoT 2.3). It stays
-  after the fault is gone, so use it for diagnostics only.
-  `fault_code_description` has a value only while that fault is active (the
-  code is also in the current fault list); otherwise it is empty.
-- Some MIoT properties are undocumented and can change with firmware.
-
-The raw `set_property` and `execute_action` services are intended for advanced
-users. Incorrect values may change maps or device settings.
-
-## Support
-
-Open an [issue](https://github.com/SmartServicePL/xiaomi-x20-max/issues) and
-attach Home Assistant diagnostics. Never attach `.storage` files or tokens.
-
-## License and disclaimer
-
-MIT licensed. This project is not affiliated with Xiaomi. Xiaomi Cloud API use
-is intended only for personal, non-commercial Home Assistant installations;
-see [LICENSE_XIAOMI.md](LICENSE_XIAOMI.md).
+</div>
